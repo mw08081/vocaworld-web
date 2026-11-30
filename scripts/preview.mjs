@@ -1,15 +1,11 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { staticHeaders } from './static-headers.mjs';
 
-const root = fileURLToPath(new URL('../dist/', import.meta.url));
-const port = Number(process.env.PORT || 4173);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
-await stat(join(root, 'index.html'));
-createServer(async (request, response) => {
+export function createPreviewServer(root) {
+  return createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
@@ -21,8 +17,16 @@ createServer(async (request, response) => {
       response.writeHead(404).end('Not found'); return;
     }
     const data = await readFile(path);
-    response.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' }).end(data);
+    response.writeHead(200, { ...staticHeaders(pathname === '/' ? '/index.html' : pathname), 'Content-Length': data.length }).end(data);
   } catch {
     response.writeHead(404).end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${port}`));
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const root = fileURLToPath(new URL('../dist/', import.meta.url));
+  const port = Number(process.env.PORT || 4173);
+  await stat(join(root, 'index.html'));
+  createPreviewServer(root).listen(port, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${port}`));
+}

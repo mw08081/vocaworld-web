@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "import:game": "node scripts/import-game.mjs",
+    "test:game": "node --test scripts/game.test.mjs"
   }
 }

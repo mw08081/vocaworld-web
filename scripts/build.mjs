@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { parseEnv } from 'node:util';
 import { copyFileSync } from "node:fs";
+import { buildGame } from './game-files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 let local = {};
@@ -46,3 +47,4 @@ copyFileSync(
   "google055917c2eda136a9.html",
   "dist/google055917c2eda136a9.html"
 );
+if (await buildGame(root, output)) console.log('Built Unity Web game at /play with assets under /game/.');
