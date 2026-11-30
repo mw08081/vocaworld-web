@@ -7,18 +7,16 @@
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <style id="wordworld-web-trial-viewport">
-body { margin: 0; overflow: hidden; }
-#unity-container.unity-desktop {
-  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(100vw, calc(100vh * 0.5227778));
-  height: min(100vh, calc(100vw * 1.9128587));
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+#unity-container.unity-desktop, #unity-container.unity-mobile {
+  position: fixed; left: 0; top: 0; transform: none;
+  width: 100vw; height: 100vh;
 }
-#unity-container.unity-desktop #unity-canvas { display: block; width: 100% !important; height: 100% !important; }
+#unity-container #unity-canvas { display: block; width: 100% !important; height: 100% !important; }
 #unity-footer { display: none !important; }
 @supports (height: 100dvh) {
-  #unity-container.unity-desktop {
-    width: min(100vw, calc(100dvh * 0.5227778));
-    height: min(100dvh, calc(100vw * 1.9128587));
+  #unity-container.unity-desktop, #unity-container.unity-mobile {
+    height: 100dvh;
   }
 }
 </style>
